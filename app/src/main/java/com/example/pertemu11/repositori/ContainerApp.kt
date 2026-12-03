@@ -15,14 +15,14 @@ interface ContainerApp {
 }
 
 class DefaultContainerApp : ContainerApp{
-    private val baseurl = "http://10.0.2.2/umyTI/"
+    private val baseurl = "http://10.0.2.2:8080/umyTI/"
 
-//    val logging = HttpLoggingInterceptor().apply {
-//        level = HttpLoggingInterceptor.Level.BODY
-//    }
-//    val klien = OkHttpClient.Builder()
-//        .addInterceptor(logging)
-//        .build()
+    val logging = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
+    }
+       val klien = OkHttpClient.Builder()
+        .addInterceptor(logging)
+        .build()
 
     private val retrofit: Retrofit = Retrofit.Builder()
         .baseUrl(baseurl)
