@@ -22,5 +22,15 @@ class EditViewModel(savedStateHandle: SavedStateHandle, private val repositoryDa
             nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
         }
     }
+    suspend fun editSatuSiswa(){
+        if (validasiInput(uiStateSiswa.detailSiswa)){
+            val call: Response<Void> = repositoryDataSiswa.editSatuSiswa(idSiswa, uiStateSiswa.detailSiswa.toDataSiswa())
 
+            if (call.isSuccessful){
+                println("Sukses Edit Data : ${call.message()}")
+            }else{
+                println("Gagal Edit Data : ${call.errorBody()}")
+            }
+        }
+    }
 }
