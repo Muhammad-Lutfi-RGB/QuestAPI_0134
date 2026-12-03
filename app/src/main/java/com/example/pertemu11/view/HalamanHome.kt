@@ -87,7 +87,9 @@ fun HomeScreen(
 @Composable
 fun HomeBody(
     statusUiSiswa: StatusUiSiswa,
+    // edit 2.3 : tambahkan parameter onSiswaClick
     onSiswaClick: (Int) -> Unit,
+    retryAction: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
