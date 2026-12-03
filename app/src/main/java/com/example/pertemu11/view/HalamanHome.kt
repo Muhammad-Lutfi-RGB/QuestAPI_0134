@@ -142,6 +142,8 @@ fun DaftarSiswa(
                 siswa = person,
                 modifier = Modifier
                     .padding(dimensionResource(id = R.dimen.padding_small))
+                    // edit 2.2 : jadikan ItemSiswa menjadi clickable()
+                    .clickable { onSiswaClick(person) }
             )
         }
     }
