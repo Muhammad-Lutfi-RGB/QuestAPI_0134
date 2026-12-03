@@ -95,13 +95,14 @@ fun HomeBody(
         modifier = modifier
     ) {
         when (statusUiSiswa) {
-            is StatusUiSiswa.Loading -> LoadingScreen(modifier = modifier.fillMaxSize())
+            is StatusUiSiswa.Loading -> LoadingScreen()
+            // edit 2.5 : tambahkan event onSiswaClick
             is StatusUiSiswa.Success -> DaftarSiswa(
                 itemSiswa = statusUiSiswa.siswa,
-                modifier = modifier.fillMaxWidth()
+                onSiswaClick = { onSiswaClick(it.id) }
             )
             is StatusUiSiswa.Error -> ErrorScreen(
-                retryAction = {},
+                retryAction,
                 modifier = modifier.fillMaxSize()
             )
         }
